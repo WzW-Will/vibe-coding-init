@@ -1,10 +1,20 @@
 #!/usr/bin/env bash
 # detect-context.sh — SessionStart 智能检测脚本
 # 检测项目上下文，输出中文推荐（stdout 注入 Claude 上下文）
+# 如果 .vibe/state.md 存在，走恢复路径；否则走冷启动检测
 
 set -euo pipefail
 
-# ─── 检测已安装的方法论 ───
+# ─── 检查是否有上次会话状态 ───
+VIBE_DIR=".vibe"
+if [[ -f "${VIBE_DIR}/state.md" ]]; then
+  # 走恢复路径
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  bash "${SCRIPT_DIR}/resume-context.sh"
+  exit 0
+fi
+
+# ─── 冷启动：检测已安装的方法论 ───
 
 detected=()
 
@@ -23,7 +33,7 @@ if [[ -d "openspec" ]] || [[ -d ".openspec" ]]; then
   detected+=("openspec")
 fi
 
-# Spec Kit: .specify/ 目录
+# Specify CLI: .specify/ 目录
 if [[ -d ".specify" ]]; then
   detected+=("speckit")
 fi
@@ -86,7 +96,7 @@ if [[ ${#detected[@]} -gt 0 ]]; then
         echo "      → 继续使用: openspec evolve 或 openspec verify"
         ;;
       speckit)
-        echo "   ✅ Spec Kit — 发现 .specify/ 目录"
+        echo "   ✅ Specify CLI — 发现 .specify/ 目录"
         echo "      → 继续使用: specify status 查看进度"
         ;;
       superpowers)
@@ -104,7 +114,7 @@ elif [[ "$is_git" == "false" ]] || [[ "$commit_count" -lt 10 ]]; then
   echo "🆕 检测到这是一个新项目（commits: ${commit_count}, 文件数: ${file_count}）"
   echo ""
   echo "📋 推荐方法论："
-  echo "   1️⃣  Spec Kit — 最适合从零开始，交互式需求分析 → 自动生成规格文档"
+  echo "   1️⃣  Specify CLI — 最适合从零开始，交互式需求分析 → 自动生成规格文档"
   echo "      → 启动: specify init"
   echo "   2️⃣  GSD — 简单直接，适合快速出活"
   echo "      → 启动: npx get-shit-done-cc --claude"
@@ -135,7 +145,7 @@ elif [[ "$commit_count" -ge 10 ]]; then
 else
   echo ""
   echo "📋 快速选择方法论："
-  echo "   1️⃣  Spec Kit      — 从零开始，交互式需求分析"
+  echo "   1️⃣  Specify CLI   — 从零开始，交互式需求分析"
   echo "   2️⃣  GSD           — 简单直接，快速出活"
   echo "   3️⃣  OpenSpec      — 已有项目，代码 → 规格文档"
   echo "   4️⃣  Planning      — 轻量任务管理"

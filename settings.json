@@ -1,0 +1,8 @@
+{
+  "agents": {
+    "vibe-advisor": {
+      "autoActivate": false,
+      "description": "Set to true to make vibe-advisor the default agent for methodology guidance"
+    }
+  }
+}

@@ -6,6 +6,29 @@
         "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/detect-context.sh",
         "timeout": 10000
       }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/auto-save-state.sh",
+        "timeout": 5000,
+        "async": true
+      }
+    ],
+    "PreCompact": [
+      {
+        "type": "command",
+        "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/save-context.sh",
+        "timeout": 5000
+      }
+    ],
+    "PostToolUse": [
+      {
+        "type": "command",
+        "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/check-conflict.sh",
+        "timeout": 3000,
+        "matcher": "Bash"
+      }
     ]
   }
 }

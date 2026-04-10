@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# vibe — CLI 快捷方式，自动加入 Claude Code PATH
+# 用法: vibe [command]
+#   vibe status    — 快速检查安装状态
+#   vibe save      — 保存会话状态
+#   vibe detect    — 检测项目上下文
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+case "${1:-help}" in
+  status)
+    bash "${SCRIPT_DIR}/scripts/check-status.sh"
+    ;;
+  save)
+    bash "${SCRIPT_DIR}/scripts/save-context.sh"
+    ;;
+  detect)
+    bash "${SCRIPT_DIR}/scripts/detect-context.sh"
+    ;;
+  resume)
+    bash "${SCRIPT_DIR}/scripts/resume-context.sh"
+    ;;
+  help|--help|-h)
+    echo ""
+    echo "🧭 Vibe Coding Init — CLI 快捷命令"
+    echo ""
+    echo "用法: vibe <command>"
+    echo ""
+    echo "  status    查看安装状态和方法论检测"
+    echo "  save      保存当前会话状态到 .vibe/"
+    echo "  resume    恢复上次会话状态"
+    echo "  detect    检测项目上下文并推荐方法论"
+    echo "  help      显示此帮助信息"
+    echo ""
+    ;;
+  *)
+    echo "未知命令: $1"
+    echo "运行 'vibe help' 查看可用命令"
+    exit 1
+    ;;
+esac

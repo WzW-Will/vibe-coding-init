@@ -13,13 +13,13 @@
 │  │  │
 │  │  ├─ 项目规模？
 │  │  │  ├─ 小（周末项目）     → 🏆 GSD
-│  │  │  ├─ 中（1-2 周）       → 🏆 Spec Kit
-│  │  │  └─ 大（> 2 周）       → 🏆 Spec Kit + Superpowers
+│  │  │  ├─ 中（1-2 周）       → 🏆 Specify CLI
+│  │  │  └─ 大（> 2 周）       → 🏆 Specify CLI + Superpowers
 │  │  │
 │  │  └─ 最看重什么？
 │  │     ├─ 快速出活           → 🏆 GSD
-│  │     ├─ 需求清晰           → 🏆 Spec Kit
-│  │     └─ 文档完善           → 🏆 Spec Kit
+│  │     ├─ 需求清晰           → 🏆 Specify CLI
+│  │     └─ 文档完善           → 🏆 Specify CLI
 │  │
 │  └─ 有（已有项目）
 │     │
@@ -43,10 +43,10 @@
 | 场景描述 | 推荐方法论 | 理由 |
 |----------|-----------|------|
 | 周末黑客松，快速出 MVP | **GSD** | 最快启动，最少仪式感 |
-| 想法不够清晰，需要梳理 | **Spec Kit** | 交互式对话帮你理清需求 |
-| 正式项目，需要完整规格 | **Spec Kit** | 生成最完整的规格文档 |
+| 想法不够清晰，需要梳理 | **Specify CLI** | 交互式对话帮你理清需求 |
+| 正式项目，需要完整规格 | **Specify CLI** | 生成最完整的规格文档 |
 | 个人小工具/脚本 | **GSD** | 简单直接，不需要复杂流程 |
-| 团队协作项目 | **Spec Kit** | 规格文档便于团队对齐 |
+| 团队协作项目 | **Specify CLI** | 规格文档便于团队对齐 |
 
 ### 🏗️ 已有项目场景
 
@@ -72,13 +72,13 @@
 某些方法论可以组合使用，效果更好：
 
 1. **Superpowers + GSD** — 增强 Claude + 快速执行，适合个人快速开发
-2. **Superpowers + Spec Kit** — 增强 Claude + 完整规格，适合正式项目
+2. **Superpowers + Specify CLI** — 增强 Claude + 完整规格，适合正式项目
 3. **OpenSpec + Planning with Files** — 代码规格 + 任务跟踪，适合已有项目维护
-4. **Spec Kit → GSD** — 先用 Spec Kit 理清需求，再用 GSD 快速执行
+4. **Specify CLI → GSD** — 先用 Specify CLI 理清需求，再用 GSD 快速执行
 
 ## 避坑指南
 
-- **不要同时用 GSD 和 Spec Kit**：两者都会生成项目文档，容易冲突
+- **不要同时用 GSD 和 Specify CLI**：两者都会生成项目文档，容易冲突
 - **不要在新项目用 OpenSpec**：OpenSpec 需要分析现有代码，新项目没什么可分析的
 - **Planning with Files 不适合大项目**：文件驱动在大项目中会变得混乱
 - **Superpowers 不是方法论**：它是增强工具，需要搭配一个方法论使用

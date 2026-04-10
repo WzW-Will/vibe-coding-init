@@ -1,7 +1,7 @@
 # /vibe-guide [name] — 方法论使用指南
 
 ## Description
-Interactive guide to help choose and use the right development methodology. Without arguments, starts an interactive Q&A to recommend a methodology. With a methodology name, shows the detailed usage guide.
+Interactive guide to help choose and use the right development methodology. Without arguments, launches the Vibe Advisor agent for data-driven recommendations. With a methodology name, shows the detailed usage guide.
 
 ## Arguments
 Optional: methodology name — one of `superpowers`, `planning`, `gsd`, `openspec`, `speckit`
@@ -10,9 +10,19 @@ Optional: methodology name — one of `superpowers`, `planning`, `gsd`, `openspe
 
 You are executing the `/vibe-guide` command. Your responses should be in **Chinese**.
 
-### Mode 1: No arguments — Interactive recommendation
+### Mode 1: No arguments — Vibe Advisor 智能推荐
 
-If no argument is provided, start an interactive Q&A session to recommend a methodology. Ask these questions one at a time (wait for user response before proceeding):
+If no argument is provided, delegate to the **vibe-advisor** agent for intelligent, data-driven methodology recommendations.
+
+The vibe-advisor agent will:
+1. Automatically scan the project structure, git history, and file types
+2. Detect any existing methodology artifacts
+3. Analyze project scale and maturity
+4. Provide an opinionated recommendation with reasoning
+
+Simply invoke the vibe-advisor agent and let it handle the analysis and recommendation process.
+
+If the vibe-advisor agent is not available, fall back to an interactive Q&A session. Ask these questions one at a time:
 
 **问题 1**: 你的项目处于什么阶段？
 - 🆕 还没开始写代码，只有想法
@@ -40,13 +50,13 @@ Based on answers, recommend 1-2 methodologies with reasoning. Use this decision 
 | 场景 | 首选推荐 | 备选推荐 |
 |------|----------|----------|
 | 新项目 + 小规模 + 速度优先 | GSD | Superpowers |
-| 新项目 + 中大规模 + 流程/文档 | Spec Kit | OpenSpec |
-| 新项目 + 质量优先 | Spec Kit | GSD |
+| 新项目 + 中大规模 + 流程/文档 | Specify CLI | OpenSpec |
+| 新项目 + 质量优先 | Specify CLI | GSD |
 | 已有项目 + 重构/维护 | OpenSpec | Planning with Files |
 | 已有项目 + 新功能开发 | Planning with Files | GSD |
-| 团队项目 | Spec Kit / OpenSpec | Planning with Files |
+| 团队项目 | Specify CLI / OpenSpec | Planning with Files |
 | 个人 + 速度优先 | GSD | Superpowers |
-| 需要测试保障 | OpenSpec | Spec Kit |
+| 需要测试保障 | OpenSpec | Specify CLI |
 
 For each recommended methodology, provide:
 - 为什么推荐（1-2 句话）
@@ -84,7 +94,7 @@ Then display the guide for the specified methodology in Chinese. Include:
   4. `openspec test` — 生成测试用例
 - **常用命令**: `openspec evolve`, `openspec verify`, `openspec status`
 
-#### For `speckit` (Spec Kit):
+#### For `speckit` (Specify CLI):
 - **简介**: 交互式需求分析工具，从对话中提炼规格文档
 - **安装确认**: `specify --version`
 - **初始化**: `specify init`

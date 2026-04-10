@@ -1,6 +1,6 @@
 {
   "name": "vibe-coding-init",
-  "description": "One-stop installer and smart router for 5 development methodology tools (Superpowers, Planning with Files, GSD, OpenSpec, Spec Kit)",
-  "version": "1.0.0",
+  "description": "One-stop installer and smart router for 5 development methodology tools (Superpowers, Planning with Files, GSD, OpenSpec, Specify CLI)",
+  "version": "2.0.0",
   "license": "MIT"
 }

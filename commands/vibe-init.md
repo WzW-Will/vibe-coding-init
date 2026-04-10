@@ -1,7 +1,7 @@
 # /vibe-init — 一键安装全部方法论工具
 
 ## Description
-Install all 5 development methodology tools (GSD, OpenSpec, Spec Kit, Superpowers, Planning with Files) with a single command. Supports `--skip-plugins` to skip Claude Code plugin installations.
+Install all 5 development methodology tools (GSD, OpenSpec, Specify CLI, Superpowers, Planning with Files) with a single command. Supports `--skip-plugins` to skip Claude Code plugin installations.
 
 ## Instructions
 
@@ -34,4 +34,4 @@ If the script indicates that Superpowers or Planning with Files need manual plug
 Suggest the user run `/vibe-coding-init:vibe-guide` to choose a methodology, or `/vibe-coding-init:vibe-status` to verify everything is installed correctly.
 
 ## Arguments
-- `--skip-plugins`: Skip plugin-based tool installations (Superpowers, Planning with Files). Only install CLI tools (GSD, OpenSpec, Spec Kit).
+- `--skip-plugins`: Skip plugin-based tool installations (Superpowers, Planning with Files). Only install CLI tools (GSD, OpenSpec, Specify CLI).

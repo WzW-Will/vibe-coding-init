@@ -69,34 +69,34 @@ else
 fi
 echo ""
 
-# ─── 工具 3: Spec Kit (specify-cli) ───
-echo "▸ [3/5] Spec Kit"
+# ─── 工具 3: Specify CLI ───
+echo "▸ [3/5] Specify CLI"
 if command -v specify &>/dev/null; then
   echo "  ⏭  已安装，跳过"
-  SKIPPED+=("Spec Kit")
+  SKIPPED+=("Specify CLI")
 elif command -v uv &>/dev/null; then
   echo "  ⏳ 安装中 (via uv): uv tool install specify-cli"
   if uv tool install specify-cli --from "git+https://github.com/nicholascpark/specify-cli.git" 2>&1; then
     echo "  ✅ 安装成功"
-    SUCCESS+=("Spec Kit")
+    SUCCESS+=("Specify CLI")
   else
     echo "  ❌ 安装失败，请手动运行: uv tool install specify-cli --from git+https://github.com/nicholascpark/specify-cli.git"
-    FAILED+=("Spec Kit")
+    FAILED+=("Specify CLI")
   fi
 elif command -v pip &>/dev/null || command -v pip3 &>/dev/null; then
   PIP_CMD=$(command -v pip3 || command -v pip)
   echo "  ⏳ 安装中 (via pip): ${PIP_CMD} install specify-cli"
   if ${PIP_CMD} install "specify-cli @ git+https://github.com/nicholascpark/specify-cli.git" 2>&1; then
     echo "  ✅ 安装成功"
-    SUCCESS+=("Spec Kit")
+    SUCCESS+=("Specify CLI")
   else
     echo "  ❌ 安装失败"
-    FAILED+=("Spec Kit")
+    FAILED+=("Specify CLI")
   fi
 else
   echo "  ⚠️  需要 Python (uv 或 pip)"
   echo "     推荐安装 uv: curl -LsSf https://astral.sh/uv/install.sh | sh"
-  FAILED+=("Spec Kit (缺少 Python)")
+  FAILED+=("Specify CLI (缺少 Python)")
 fi
 echo ""
 

@@ -1,0 +1,7 @@
+{
+  "name": "vibe-methodology-state",
+  "description": "Exposes vibe coding methodology state as MCP tools for cross-plugin integration",
+  "type": "stdio",
+  "command": "bash",
+  "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/mcp-server.sh"]
+}

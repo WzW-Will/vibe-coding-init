@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "一键安装 5 大 AI 编程方法论工具 + 智能路由推荐 | Install all 5 methodology tools with context-aware recommendations",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
   "plugins": [
     {
